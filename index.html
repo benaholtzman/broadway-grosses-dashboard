@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Standalone dashboard for exploring and comparing historical Broadway grosses.">
+  <title>Broadway Grosses Database</title>
+  <link rel="stylesheet" href="assets/broadway-dashboard.css">
+</head>
+<body>
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">Standalone Product</p>
+      <h1>Broadway Grosses Database</h1>
+      <p class="lede">Search Broadway shows by title, theatre, tags, and time period, then compare selected productions side by side in a dedicated research tool.</p>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="search-panel" aria-label="Broadway search">
+      <div class="search-filters">
+        <label class="dropdown-field">
+          <span>Filter</span>
+          <select id="type-filter">
+            <option value="">All Show Types</option>
+          </select>
+        </label>
+        <label class="dropdown-field">
+          <span>Category</span>
+          <select id="tag-filter">
+            <option value="">All Categories</option>
+          </select>
+        </label>
+        <div class="range-field">
+          <span>Time Frame</span>
+          <div class="range-row">
+            <input id="year-from" type="number" inputmode="numeric" min="1900" max="2099" step="1" placeholder="From year">
+            <span class="range-divider">to</span>
+            <input id="year-to" type="number" inputmode="numeric" min="1900" max="2099" step="1" placeholder="To year">
+          </div>
+          <p class="field-note">Leave blank for all time.</p>
+        </div>
+      </div>
+
+      <form class="search-form" data-search-form>
+        <label class="search-label" for="show-search">Search shows, theatres, and tags</label>
+        <div class="search-row">
+          <input id="show-search" type="search" placeholder='Try "musical James Earl Jones Theatre"'>
+          <button type="submit" class="search-button">Search</button>
+        </div>
+        <div class="search-actions">
+          <p class="field-note">Use the dropdowns to narrow the database before running a search.</p>
+          <button type="button" class="text-button" data-clear-filters>Clear search</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="compare-board is-hidden" data-compare-board>
+      <div class="panel-head">
+        <h2>Comparison Board</h2>
+        <p class="panel-caption">Checked shows appear here for side-by-side review.</p>
+      </div>
+      <div class="compare-grid" data-compare-grid></div>
+    </section>
+
+    <section class="results-table-wrap is-hidden" data-results-wrap>
+      <div class="panel-head">
+        <h2>Show Library</h2>
+        <p class="panel-caption" data-results-caption>Broadway records in the current dataset.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Compare</th>
+              <th>Show</th>
+              <th>Theatre</th>
+              <th>Opening</th>
+              <th>Closing</th>
+              <th>Run Length</th>
+              <th>Seats</th>
+              <th>ATP</th>
+              <th>Peak Weekly Gross</th>
+              <th>Total Cumulative Gross</th>
+              <th>Tags</th>
+            </tr>
+          </thead>
+          <tbody data-results-body></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/broadway-dashboard.js"></script>
+</body>
+</html>
